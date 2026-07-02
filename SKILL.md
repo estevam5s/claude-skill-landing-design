@@ -99,3 +99,7 @@ Landing completa tem 12–14 seções nesta ordem (adapte nomes ao nicho):
 - Planos/preços: se o app tem tabela `plans`, a landing deve ler do banco (mesma fonte do billing).
 - Animação `initial={{opacity:0}}` sem `animate`/`whileInView` correspondente deixa a seção invisível — sempre pareie.
 - Screenshot logo após navegar pega o site no meio da animação — espere 2–3s antes de avaliar.
+- Conteúdo que chega DEPOIS (fetch de planos do banco) com reveal via IntersectionObserver fica invisível:
+  o observer foi anexado antes dos elementos existirem. Reobserve quando os dados chegarem
+  (ex.: `useLandingFx(plans.length)` re-rodando o efeito sobre `[data-reveal]:not(.in)`), e marque
+  contadores já executados (`data-done`) para não reanimá-los.
